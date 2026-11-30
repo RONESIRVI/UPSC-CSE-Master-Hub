@@ -158,6 +158,114 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_streak_tile_info" />
         </receiver>
+
+        <receiver
+            android:name=".W01ImperialWidgetProvider"
+            android:label="@string/widget_w01_name"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_w01_info" />
+        </receiver>
+
+        <receiver
+            android:name=".W02FrostTimerWidgetProvider"
+            android:label="@string/widget_w02_name"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_w02_info" />
+        </receiver>
+
+        <receiver
+            android:name=".W03SwissPlanWidgetProvider"
+            android:label="@string/widget_w03_name"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_w03_info" />
+        </receiver>
+
+        <receiver
+            android:name=".W04BentoWidgetProvider"
+            android:label="@string/widget_w04_name"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_w04_info" />
+        </receiver>
+
+        <receiver
+            android:name=".W05NeoBrutalWidgetProvider"
+            android:label="@string/widget_w05_name"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_w05_info" />
+        </receiver>
+
+        <receiver
+            android:name=".W06AuroraWidgetProvider"
+            android:label="@string/widget_w06_name"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_w06_info" />
+        </receiver>
+
+        <receiver
+            android:name=".W07LuxuryWidgetProvider"
+            android:label="@string/widget_w07_name"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_w07_info" />
+        </receiver>
+
+        <receiver
+            android:name=".W08NativeLightWidgetProvider"
+            android:label="@string/widget_w08_name"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_w08_info" />
+        </receiver>
+
+        <receiver
+            android:name=".W09MaterialWidgetProvider"
+            android:label="@string/widget_w09_name"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_w09_info" />
+        </receiver>
     </application>
 
     <!-- Permissions -->

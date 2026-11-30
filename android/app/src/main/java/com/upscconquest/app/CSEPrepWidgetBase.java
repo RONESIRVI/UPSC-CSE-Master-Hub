@@ -18,7 +18,16 @@ public abstract class CSEPrepWidgetBase extends AppWidgetProvider {
         Class<?>[] providers = new Class<?>[] {
             CSEPrepCommandWidgetProvider.class,
             CSEPrepQuickWidgetProvider.class,
-            CSEPrepMetricWidgetProvider.class
+            CSEPrepMetricWidgetProvider.class,
+            W01ImperialWidgetProvider.class,
+            W02FrostTimerWidgetProvider.class,
+            W03SwissPlanWidgetProvider.class,
+            W04BentoWidgetProvider.class,
+            W05NeoBrutalWidgetProvider.class,
+            W06AuroraWidgetProvider.class,
+            W07LuxuryWidgetProvider.class,
+            W08NativeLightWidgetProvider.class,
+            W09MaterialWidgetProvider.class
         };
         for (Class<?> providerClass : providers) {
             ComponentName cn = new ComponentName(context, providerClass);

@@ -10,4 +10,22 @@
     <string name="widget_quick_desc">Live focus timer or daily study goal with 1-tap PDF, Mindmap, and OCR shortcuts.</string>
     <string name="widget_tile_name">UPSC Streak &amp; Revision (2x2)</string>
     <string name="widget_tile_desc">Compact live study streak, today hours, and due spaced revisions tile.</string>
+    <string name="widget_w01_name">01. Imperial Obsidian &amp; Gold (4x2)</string>
+    <string name="widget_w01_desc">VIP Signature health ring, today hours, streak, and 1-tap Focus.</string>
+    <string name="widget_w02_name">02. Cinema Frost Live Timer (4x2)</string>
+    <string name="widget_w02_desc">Live study stopwatch, active subject, daily goal progress, and 1-tap Play.</string>
+    <string name="widget_w03_name">03. Swiss Paper Daily Plan (4x2)</string>
+    <string name="widget_w03_desc">Minimalist daily task checklist and due spaced revision summary.</string>
+    <string name="widget_w04_name">04. Bento Studio Hub (4x4)</string>
+    <string name="widget_w04_desc">Full Prep Command Center with syllabus mastery, revision queue, and shortcut dock.</string>
+    <string name="widget_w05_name">05. Neo-Brutalist Exam Blitz (4x3)</string>
+    <string name="widget_w05_desc">High-contrast streak, daily goal bar, and due spaced revision card.</string>
+    <string name="widget_w06_name">06. Aurora Emerald Zen (4x3)</string>
+    <string name="widget_w06_desc">Zen Pomodoro pill paired with Prelims countdown and daily study progress.</string>
+    <string name="widget_w07_name">07. Toppers Vault Cold Luxury (4x2)</string>
+    <string name="widget_w07_desc">AIR-1 Strategy golden rule quote card with direct Topper PDFs shortcut.</string>
+    <string name="widget_w08_name">08. Native App Light Suite (4x3)</string>
+    <string name="widget_w08_desc">Prep Health, Weak Area Alert, and 4-button Start/PDFs/Maps/OCR quick dock.</string>
+    <string name="widget_w09_name">09. Material You Monet Pulse (4x2)</string>
+    <string name="widget_w09_desc">Pastel lavender &amp; sage smart alerts for due revisions and daily goal.</string>
 </resources>

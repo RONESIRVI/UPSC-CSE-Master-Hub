@@ -13,8 +13,14 @@
             android:label="@string/title_activity_main"
             android:theme="@style/AppTheme.NoActionBarLaunch"
             android:launchMode="singleTask"
-            android:exported="true"
-        />
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="upscconquest" android:host="widget" />
+            </intent-filter>
+        </activity>
 
         <!-- Predefined Activity Aliases for Dynamic App Icons -->
         <activity-alias
@@ -115,6 +121,43 @@
             android:name="com.google.firebase.messaging.default_notification_icon"
             android:resource="@mipmap/ic_launcher_round"
         />
+
+        <!-- Home Screen App Widgets -->
+        <receiver
+            android:name=".CSEPrepCommandWidgetProvider"
+            android:label="@string/widget_cmd_name"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_vip_command_info" />
+        </receiver>
+
+        <receiver
+            android:name=".CSEPrepQuickWidgetProvider"
+            android:label="@string/widget_quick_name"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_quick_focus_info" />
+        </receiver>
+
+        <receiver
+            android:name=".CSEPrepMetricWidgetProvider"
+            android:label="@string/widget_tile_name"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_streak_tile_info" />
+        </receiver>
     </application>
 
     <!-- Permissions -->

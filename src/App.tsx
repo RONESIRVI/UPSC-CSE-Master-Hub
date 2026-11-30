@@ -4,6 +4,7 @@ import { LocalNotifications } from '@capacitor/local-notifications';
 import { Capacitor } from '@capacitor/core';
 import { App as CapacitorApp } from '@capacitor/app';
 import { CapacitorUpdater } from '@capgo/capacitor-updater';
+import { WidgetData } from './plugins';
 import { Navbar } from "./components/Navbar";
 import { GlobalSearchModal } from "./components/GlobalSearchModal";
 import { HomeSection } from "./components/home/HomeSection";
@@ -709,6 +710,161 @@ export default function App() {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
+
+  // Handle Android Home Screen Widget deep-link navigation
+  const handleWidgetTarget = (target: string) => {
+    if (!target) return;
+    setShowSplash(false);
+    switch (target) {
+      case "focus":
+        setActiveTab("prep");
+        setPrepSubTab("tracker");
+        setTimerRunning(true);
+        break;
+      case "pdfs":
+        setActiveTab("toppers");
+        setTopperSubTab("copies");
+        break;
+      case "mindmaps":
+        setActiveTab("toppers");
+        setTopperSubTab("notes");
+        break;
+      case "revision":
+        setActiveTab("prep");
+        setPrepSubTab("revision");
+        break;
+      case "pyqs":
+        setActiveTab("prep");
+        setPrepSubTab("pyq");
+        break;
+      case "ocr":
+        setActiveTab("ocr");
+        break;
+      case "home":
+      default:
+        setActiveTab("home");
+        break;
+    }
+  };
+
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+
+    WidgetData.getPendingDeepLink()
+      .then(({ target }) => {
+        if (target) handleWidgetTarget(target);
+      })
+      .catch(() => {});
+
+    const urlListener = CapacitorApp.addListener("appUrlOpen", (event) => {
+      try {
+        const parsed = new URL(event.url);
+        if (parsed.protocol === "upscconquest:") {
+          const target = parsed.searchParams.get("target") || "";
+          handleWidgetTarget(target);
+        }
+      } catch {
+        // Ignore malformed URLs
+      }
+    });
+
+    const stateListener = CapacitorApp.addListener("appStateChange", ({ isActive }) => {
+      if (isActive) {
+        WidgetData.getPendingDeepLink()
+          .then(({ target }) => {
+            if (target) handleWidgetTarget(target);
+          })
+          .catch(() => {});
+      }
+    });
+
+    return () => {
+      urlListener.then((h) => h.remove()).catch(() => {});
+      stateListener.then((h) => h.remove()).catch(() => {});
+    };
+  }, []);
+
+  // Sync live user metrics to Android Home Screen Widgets
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+
+    const todayStr = new Date().toISOString().split("T")[0];
+    const loggedToday = sessionLogs
+      .filter((s) => s.date === todayStr)
+      .reduce((sum, s) => sum + (s.durationMinutes || 0), 0);
+    const activeTimerMins = timerRunning ? Math.floor(timerSeconds / 60) : 0;
+    const todayMinutes = loggedToday + activeTimerMins;
+
+    const syllabusTotal = syllabus.length;
+    const syllabusMastered = syllabus.filter((t) => t.status === "mastered").length;
+    const syllabusPercent = syllabusTotal > 0 ? Math.round((syllabusMastered / syllabusTotal) * 100) : 0;
+
+    const dueRevisions = revisionQueue.filter(
+      (r) => r.isOverdue || (r.nextDueDate && r.nextDueDate <= todayStr)
+    );
+    const revisionDueCount = dueRevisions.length;
+    const nextRevisionTopic = dueRevisions[0]?.topicTitle || "All caught up";
+
+    const tasksTotal = dailyTasks.length;
+    const tasksCompleted = dailyTasks.filter((t) => t.completed).length;
+    const nextTaskTitle = dailyTasks.find((t) => !t.completed)?.title || "All tasks completed";
+
+    const daysToPrelims = Math.max(
+      0,
+      Math.ceil((new Date("2026-05-24T09:30:00").getTime() - Date.now()) / (1000 * 60 * 60 * 24))
+    );
+
+    const avgMock =
+      mockLogs.length > 0
+        ? Math.round(
+            mockLogs.reduce(
+              (acc, m) => acc + (m.totalMarks > 0 ? (m.marksObtained / m.totalMarks) * 100 : 0),
+              0
+            ) / mockLogs.length
+          )
+        : 0;
+    const studyScore = Math.min(100, Math.round((todayMinutes / Math.max(1, dailyGoalHours * 60)) * 100));
+    const healthPercent = Math.round(syllabusPercent * 0.4 + avgMock * 0.3 + studyScore * 0.3);
+
+    const topperQuote = toppers[0]?.quote || "Consistency beats intensity.";
+
+    WidgetData.updateWidgetData({
+      userName: userProfile.name || "Aspirant",
+      targetExam: userProfile.targetExam || "UPSC CSE",
+      todayMinutes,
+      dailyGoalHours,
+      studyStreak: studyStreak || 0,
+      daysToPrelims,
+      healthPercent,
+      syllabusPercent,
+      syllabusMastered,
+      syllabusTotal,
+      revisionDueCount,
+      nextRevisionTopic,
+      tasksCompleted,
+      tasksTotal,
+      nextTaskTitle,
+      timerRunning,
+      timerSeconds,
+      currentSubject: currentStudySession.subject || "General Studies",
+      weakAreaSubject: weakAreas[0]?.subject || "None",
+      topperQuote,
+    }).catch(() => {});
+  }, [
+    userProfile,
+    sessionLogs,
+    dailyGoalHours,
+    studyStreak,
+    syllabus,
+    revisionQueue,
+    dailyTasks,
+    mockLogs,
+    timerRunning,
+    timerRunning ? Math.floor(timerSeconds / 15) : timerSeconds,
+    currentStudySession,
+    weakAreas,
+    toppers,
+  ]);
 
   // Handlers for Syllabus
   const handleUpdateTopicStatus = (

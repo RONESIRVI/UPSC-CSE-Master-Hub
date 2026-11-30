@@ -4,4 +4,10 @@
     <string name="title_activity_main">UPSC Conquest</string>
     <string name="package_name">com.upscconquest.app</string>
     <string name="custom_url_scheme">com.upscconquest.app</string>
+    <string name="widget_cmd_name">UPSC Command Hub (4x2)</string>
+    <string name="widget_cmd_desc">Live study hours, prelims countdown, health score, streak, syllabus, and 1-tap shortcuts.</string>
+    <string name="widget_quick_name">UPSC Quick Focus Bar (4x1)</string>
+    <string name="widget_quick_desc">Live focus timer or daily study goal with 1-tap PDF, Mindmap, and OCR shortcuts.</string>
+    <string name="widget_tile_name">UPSC Streak &amp; Revision (2x2)</string>
+    <string name="widget_tile_desc">Compact live study streak, today hours, and due spaced revisions tile.</string>
 </resources>

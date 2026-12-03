@@ -55,7 +55,7 @@
             android:id="@+id/w06_btn_play"
             android:layout_width="44dp"
             android:layout_height="44dp"
-            android:background="@drawable/widget_bg_emerald_pill"
+            android:background="@drawable/widget_bg_aurora_btn"
             android:gravity="center"
             android:text="▶"
             android:textColor="#022C22"

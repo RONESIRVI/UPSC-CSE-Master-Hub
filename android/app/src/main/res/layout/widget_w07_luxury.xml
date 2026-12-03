@@ -26,7 +26,7 @@
         android:layout_marginTop="8dp"
         android:ellipsize="end"
         android:maxLines="4"
-        android:text="\u201cConsistency beats intensity.\u201d"
+        android:text="&#8220;Consistency beats intensity.&#8221;"
         android:textColor="#E2E8F0"
         android:textSize="13sp"
         android:textStyle="italic" />

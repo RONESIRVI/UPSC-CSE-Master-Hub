@@ -33,10 +33,15 @@ public abstract class CSEPrepWidgetBase extends AppWidgetProvider {
             ComponentName cn = new ComponentName(context, providerClass);
             int[] ids = manager.getAppWidgetIds(cn);
             if (ids != null && ids.length > 0) {
-                Intent updateIntent = new Intent(context, providerClass);
-                updateIntent.setAction(AppWidgetManager.ACTION_APPWIDGET_UPDATE);
-                updateIntent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids);
-                context.sendBroadcast(updateIntent);
+                try {
+                    AppWidgetProvider provider = (AppWidgetProvider) providerClass.getDeclaredConstructor().newInstance();
+                    provider.onUpdate(context, manager, ids);
+                } catch (Exception e) {
+                    Intent updateIntent = new Intent(context, providerClass);
+                    updateIntent.setAction(AppWidgetManager.ACTION_APPWIDGET_UPDATE);
+                    updateIntent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids);
+                    context.sendBroadcast(updateIntent);
+                }
             }
         }
     }

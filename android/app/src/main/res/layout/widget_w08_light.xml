@@ -86,10 +86,11 @@
                     android:textColor="#DC2626"
                     android:textSize="9sp"
                     android:textStyle="bold" />
-                <View
+                <ImageView
                     android:layout_width="8dp"
                     android:layout_height="8dp"
-                    android:background="@drawable/widget_dot_red" />
+                    android:contentDescription="Alert status"
+                    android:src="@drawable/widget_dot_red" />
             </LinearLayout>
             <TextView
                 android:id="@+id/w08_weak_area"
